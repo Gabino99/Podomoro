@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import { fechaCR } from '../lib/fechas'
-import { getVolume } from '../lib/sounds'
+import { getVolume, cerrarAudio } from '../lib/sounds'
 import {
   llamarTodoist, ordenar, esJefe, puntosDe, cuandoTexto, opcionesPosponer,
 } from '../lib/todoist'
@@ -23,6 +23,7 @@ function sonar(tipo = 'hecho') {
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12)
       o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0 + 0.13)
     })
+    cerrarAudio(ctx, 0.5)
   } catch { /* sin audio */ }
 }
 
