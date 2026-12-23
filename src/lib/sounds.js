@@ -11,6 +11,12 @@ function getAudioContext() {
   return new (window.AudioContext || window.webkitAudioContext)()
 }
 
+// Cierra el contexto cuando el sonido ya terminó. Sin esto cada sonido deja uno abierto
+// (memoria e hilo de audio) hasta recargar la página.
+export function cerrarAudio(ctx, segundos) {
+  setTimeout(() => { ctx.close().catch(() => {}) }, (segundos + 1) * 1000)
+}
+
 export function playWorkComplete() {
   if (_volume === 0) return
   try {
@@ -43,6 +49,7 @@ export function playWorkComplete() {
         offset += dur * 0.7
       })
     }
+    cerrarAudio(ctx, offset + 0.5)
   } catch (_) {}
 }
 
@@ -66,5 +73,6 @@ export function playBreakComplete() {
       o.start(ctx.currentTime + t)
       o.stop(ctx.currentTime + t + 2.5)
     }
+    cerrarAudio(ctx, 8.5)
   } catch (_) {}
 }
